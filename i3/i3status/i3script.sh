@@ -15,6 +15,10 @@ do
 
     data=""
 
+    volume=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | sed 's/Volume: 0.//g')
+    volume_data="{ \"full_text\": \"♪: $volume\"}"
+	data=$(append_data "$data" "$volume_data")
+
     kb_layout_file=/home/cosmas375/.config/i3status/xkblayout-state/xkblayout-state
     if [ -f $kb_layout_file ]; then
         kb_layout=$($kb_layout_file print \%n)

@@ -5,7 +5,6 @@ general {
 }
 
 order += "wireless wlan0"
-order += "volume master"
 order += "cpu_usage"
 order += "memory"
 order += "tztime date"
@@ -13,18 +12,12 @@ order += "tztime local"
 
 tztime date {
     format = "%a %d-%m-%Y"
+    timezone = "Europe/Minsk"
 }
 
 tztime local {
     format = "%H:%M:%S "
-}
-
-volume master {
-    format = "♪: %volume"
-    format_muted = "♪: muted (%volume)"
-    device = "default"
-    mixer = "Master"
-    mixer_idx = 0
+    timezone = "Europe/Minsk"
 }
 
 wireless wlan0 {
